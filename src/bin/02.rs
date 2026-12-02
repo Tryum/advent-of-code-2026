@@ -3,7 +3,7 @@ advent_of_code::solution!(2);
 const PATTERN : &str = "roygbv";
 
 
-pub fn find_dist(pos: char, dest: char) -> u64 {
+pub fn find_dist(pos: char, dest: char) -> usize {
     let pos_idx = PATTERN.find(pos).unwrap();
     let dest_idx = PATTERN.find(dest).unwrap();
     let dist =(PATTERN.len() + dest_idx - pos_idx)%PATTERN.len();
@@ -22,11 +22,19 @@ pub fn part_one(input: &str) -> Option<u64> {
         pos = c;
     }
 
-    Some(dist)
+    dist.try_into().ok()
 }
 
+const P2ORDER : &str = "rvbgyo";
+
 pub fn part_two(input: &str) -> Option<u64> {
-    None
+    let mut new_order = String::new();
+    for c in P2ORDER.chars() {
+        let count = input.matches(c).count();
+        new_order += &c.to_string().repeat(count);
+    }
+
+    part_one(&new_order)
 }
 
 #[cfg(test)]
@@ -59,7 +67,11 @@ mod tests {
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&advent_of_code::template::read_file_part("examples", DAY,1));
-        assert_eq!(result, None);
+        let result = part_two(&advent_of_code::template::read_file_part("examples", DAY,4));
+        assert_eq!(result, Some(33));
+        let result = part_two(&advent_of_code::template::read_file_part("examples", DAY,5));
+        assert_eq!(result, Some(55));
+        let result = part_two(&advent_of_code::template::read_file_part("examples", DAY,6));
+        assert_eq!(result, Some(103));
     }
 }
