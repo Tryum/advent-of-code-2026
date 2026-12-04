@@ -43,7 +43,7 @@ pub fn part_two(input: &str) -> Option<u64> {
             if c == &b'#' {
                 //scan
                 for y2 in y..height {
-                    for x2 in x + 0..width {
+                    for x2 in x..width {
                         if (y2 > y || x2 > x) && grid[y2][x2] == b'#' {
                             let dx = x2 as isize - x as isize;
                             let dy = y2 as isize - y as isize;
